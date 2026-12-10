@@ -11,3 +11,6 @@ __pycache__/
 # Old Power BI submission package (superseded by powerbi/)
 HR_Attrition_Dashboard/
 HR_Attrition_Dashboard.zip
+
+# Submission snapshot (built with git archive, uploaded separately)
+CS808_Project_*.zip
