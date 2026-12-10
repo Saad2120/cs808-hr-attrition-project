@@ -1,0 +1,13 @@
+# Power BI local cache and settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Old Power BI submission package (superseded by powerbi/)
+HR_Attrition_Dashboard/
+HR_Attrition_Dashboard.zip

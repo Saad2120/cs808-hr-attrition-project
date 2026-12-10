@@ -1,0 +1,5 @@
+expression CsvPath = "E:\Projects\HR_Attrition_Dashboard\data\raw\WA_Fn-UseC_-HR-Employee-Attrition.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 22ca87fa-b38c-5b1e-acf3-32779a93b409
+
+	annotation PBI_ResultType = Text
+

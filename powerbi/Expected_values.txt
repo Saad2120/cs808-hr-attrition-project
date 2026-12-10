@@ -1,0 +1,35 @@
+EXPECTED VALUES (computed with pandas) - use these to check the dashboard
+
+Total employees: 1,470
+Attrition count: 237
+Attrition rate: 16.1%
+Avg monthly income: $6,503
+Avg tenure: 7.0 years
+
+Attrition rate by OverTime:
+  Yes                          30.5%   (127 of 416)
+  No                           10.4%   (110 of 1054)
+
+Attrition rate by Department:
+  Sales                        20.6%   (92 of 446)
+  Human Resources              19.0%   (12 of 63)
+  Research & Development       13.8%   (133 of 961)
+
+Attrition rate by JobRole:
+  Sales Representative         39.8%   (33 of 83)
+  Laboratory Technician        23.9%   (62 of 259)
+  Human Resources              23.1%   (12 of 52)
+  Sales Executive              17.5%   (57 of 326)
+  Research Scientist           16.1%   (47 of 292)
+  Manufacturing Director        6.9%   (10 of 145)
+  Healthcare Representative     6.9%   (9 of 131)
+  Manager                       4.9%   (5 of 102)
+  Research Director             2.5%   (2 of 80)
+
+Attrition rate by Age Group:
+  18-24                        39.2%   (38 of 97)
+  25-34                        20.2%   (112 of 554)
+  55+                          15.9%   (11 of 69)
+  45-54                        10.2%   (25 of 245)
+  35-44                        10.1%   (51 of 505)
+

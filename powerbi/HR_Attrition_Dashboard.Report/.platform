@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HR_Attrition_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "987950eb-e1d4-5e6f-bd26-a0953619b8e0"
+  }
+}

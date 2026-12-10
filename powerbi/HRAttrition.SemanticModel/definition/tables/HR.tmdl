@@ -1,0 +1,452 @@
+table HR
+	lineageTag: d82a0acc-3614-57af-b67f-d35421859886
+
+	measure 'Total Employees' = COUNTROWS(HR)
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 696f753b-1685-57b6-8d0f-9ace87efcd60
+
+	measure 'Attrition Count' = CALCULATE(COUNTROWS(HR), HR[Attrition] = "Yes")
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 58ec9c75-fe05-57c0-843b-132efeaa55e9
+
+	measure 'Attrition Rate' = DIVIDE([Attrition Count], [Total Employees])
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 671e6ca5-c9f5-51d1-a8c6-51f31d77ccf3
+
+	measure 'Active Employees' = [Total Employees] - [Attrition Count]
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 9179e67c-a4cb-549d-930e-6103b3c5587c
+
+	measure 'Avg Monthly Income' = AVERAGE(HR[MonthlyIncome])
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: f367eef4-0584-5e25-bc6b-53460f6d15ce
+
+	measure 'Avg Tenure' = AVERAGE(HR[YearsAtCompany])
+		formatString: 0.0
+		displayFolder: KPIs
+		lineageTag: 75d6ec81-91db-577f-b330-89b77070a17d
+
+	measure 'Company Avg Attrition' = CALCULATE([Attrition Rate], ALL(HR))
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 91b2effc-f034-5458-bbdc-486b74934974
+
+	measure 'Attrition vs Avg' = [Attrition Rate] - [Company Avg Attrition]
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 81ee5068-a2f7-5a5e-a53e-5995e38ab2f5
+
+	/// Hex colour for conditional bar colouring (orange = above company average)
+	measure 'Bar Color' = IF([Attrition vs Avg] > 0, "#D85A30", "#534AB7")
+		displayFolder: Formatting
+		lineageTag: 04951844-d147-5304-b86a-55e75abedde5
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: b978fde5-4fd4-52c2-aa1c-914afddd8749
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = User
+
+	column DailyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: c299428c-04c7-5eb6-9353-39af148925dc
+		summarizeBy: sum
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = User
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f7704a1-f868-5baa-a575-1e4c460fa7b3
+		summarizeBy: none
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = User
+
+	column Education
+		dataType: int64
+		formatString: 0
+		lineageTag: 321702d4-ad8e-5285-8122-29a9a079e1b3
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = User
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 3950075d-4e8b-5b71-a206-c86dd461ea6f
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = User
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: bfb5720f-393e-58b3-bfe9-dfc284ba9c0a
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = User
+
+	column HourlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 635a343c-2e2a-5d1c-956f-9350cd46753d
+		summarizeBy: sum
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = User
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: 48a3e226-5a83-5700-9fc7-2265887d71c6
+		summarizeBy: none
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = User
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 43e26b42-a020-54ad-8859-a6f806b1ec41
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = User
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 95e97e92-0140-54c5-ae09-4a5ee0edc118
+		summarizeBy: none
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = User
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 790d421d-ff8a-5253-b6cd-617797753042
+		summarizeBy: sum
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = User
+
+	column MonthlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 0811fe46-5ae3-5b0f-8569-b5bdf258aa1e
+		summarizeBy: sum
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = User
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: b6d5cceb-e068-5ffb-8954-9ef1d2f074e6
+		summarizeBy: none
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = User
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: 722eb58d-9587-5720-8f5c-71d14edc416a
+		summarizeBy: none
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = User
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: c54fe903-42e7-5410-9344-84776e72194d
+		summarizeBy: none
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = User
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 7067f1bb-c9fa-54a4-b108-022cdbdaac50
+		summarizeBy: none
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = User
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: a28067e6-1e4e-5095-b0ee-235b6c19b580
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = User
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c1e3394-3865-5584-8bbe-85845948ad59
+		summarizeBy: none
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = User
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 858d7d05-8b45-5459-a22a-2433b7750a1a
+		summarizeBy: none
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = User
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 33d74c12-4f29-531b-a8b1-22ea40df26cb
+		summarizeBy: none
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = User
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: f3d1246a-a91c-5719-91ec-b106c071eab2
+		summarizeBy: none
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = User
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: d8e8448b-5d14-5ff0-998c-8b4361d0d6ad
+		summarizeBy: none
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = User
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: da45c660-8c9d-5040-befe-719660de3e7d
+		summarizeBy: none
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = User
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 475a7ab1-6440-50b3-b123-5153e776567b
+		summarizeBy: none
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = User
+
+	column 'Tenure Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1e4b905-0ada-5a1a-90a4-fc7de8fa77f6
+		summarizeBy: none
+		sourceColumn: Tenure Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Attrition Flag'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b87f39b-b87e-5da3-b572-f8905aeb346e
+		summarizeBy: sum
+		sourceColumn: Attrition Flag
+
+		annotation SummarizationSetBy = User
+
+	column Attrition
+		dataType: string
+		lineageTag: 63276666-7458-502e-9c83-5d54ace6d174
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessTravel
+		dataType: string
+		lineageTag: c5a1318a-dfba-528d-a648-460c52d64c88
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: c53aacb7-a96a-5daf-83f6-759fee50772f
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationField
+		dataType: string
+		lineageTag: a59b9055-0e3e-53eb-acf2-536f4dc7c61c
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: d5699521-e1db-5369-b5e3-9a74098e9593
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: 9b668513-3a2e-5165-bb9f-4f034b81217b
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: bbb87247-fe2a-5499-9c90-2e7bf445694b
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTime
+		dataType: string
+		lineageTag: a1630f06-2bee-587c-b4d1-e067d841f619
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 7830b3ef-1e14-5348-8f8a-92a9b949a025
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Band'
+		dataType: string
+		lineageTag: fb0d0069-0138-5b4e-8989-7ba670a78902
+		summarizeBy: none
+		sourceColumn: Income Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Satisfaction Level'
+		dataType: string
+		lineageTag: ff569ad5-d5fe-5882-a5fc-eb99de19b967
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment Satisfaction Level'
+		dataType: string
+		lineageTag: 01870e62-7f9d-5865-ac29-f5b4092c163d
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Life Balance Level'
+		dataType: string
+		lineageTag: e5799ecf-ca79-5039-bd6e-70f971d8f6fc
+		summarizeBy: none
+		sourceColumn: Work Life Balance Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Band'
+		dataType: string
+		lineageTag: 0c465255-6152-5185-903e-40c8e9ea969d
+		summarizeBy: none
+		sourceColumn: Tenure Band
+		sortByColumn: 'Tenure Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HR = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvPath), [Delimiter = ",", Columns = 35, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // Strip a UTF-8 byte-order mark from header names if one is present
+				    #"Cleaned Headers" = Table.TransformColumnNames(#"Promoted Headers", each Text.Trim(Text.Replace(_, Character.FromNumber(65279), ""))),
+				    #"Removed Constant Columns" = Table.RemoveColumns(#"Cleaned Headers", {"EmployeeCount", "Over18", "StandardHours"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Constant Columns", {
+				{"Age", Int64.Type},
+				{"DailyRate", Int64.Type},
+				{"DistanceFromHome", Int64.Type},
+				{"Education", Int64.Type},
+				{"EmployeeNumber", Int64.Type},
+				{"EnvironmentSatisfaction", Int64.Type},
+				{"HourlyRate", Int64.Type},
+				{"JobInvolvement", Int64.Type},
+				{"JobLevel", Int64.Type},
+				{"JobSatisfaction", Int64.Type},
+				{"MonthlyIncome", Int64.Type},
+				{"MonthlyRate", Int64.Type},
+				{"NumCompaniesWorked", Int64.Type},
+				{"PercentSalaryHike", Int64.Type},
+				{"PerformanceRating", Int64.Type},
+				{"RelationshipSatisfaction", Int64.Type},
+				{"StockOptionLevel", Int64.Type},
+				{"TotalWorkingYears", Int64.Type},
+				{"TrainingTimesLastYear", Int64.Type},
+				{"WorkLifeBalance", Int64.Type},
+				{"YearsAtCompany", Int64.Type},
+				{"YearsInCurrentRole", Int64.Type},
+				{"YearsSinceLastPromotion", Int64.Type},
+				{"YearsWithCurrManager", Int64.Type},
+				{"Attrition", type text},
+				{"BusinessTravel", type text},
+				{"Department", type text},
+				{"EducationField", type text},
+				{"Gender", type text},
+				{"JobRole", type text},
+				{"MaritalStatus", type text},
+				{"OverTime", type text}
+				    }),
+				    #"Added Age Group" = Table.AddColumn(#"Changed Type", "Age Group", each if [Age] < 25 then "18-24" else if [Age] < 35 then "25-34" else if [Age] < 45 then "35-44" else if [Age] < 55 then "45-54" else "55+", type text),
+				    #"Added Income Band" = Table.AddColumn(#"Added Age Group", "Income Band", each if [MonthlyIncome] < 3000 then "1 Low (<3K)" else if [MonthlyIncome] < 6000 then "2 Medium (3-6K)" else if [MonthlyIncome] < 10000 then "3 High (6-10K)" else "4 Very High (10K+)", type text),
+				    #"Added Job Satisfaction Level" = Table.AddColumn(#"Added Income Band", "Job Satisfaction Level", each if [JobSatisfaction] = 1 then "1 Low" else if [JobSatisfaction] = 2 then "2 Medium" else if [JobSatisfaction] = 3 then "3 High" else if [JobSatisfaction] = 4 then "4 Very High" else null, type text),
+				    #"Added Environment Satisfaction Level" = Table.AddColumn(#"Added Job Satisfaction Level", "Environment Satisfaction Level", each if [EnvironmentSatisfaction] = 1 then "1 Low" else if [EnvironmentSatisfaction] = 2 then "2 Medium" else if [EnvironmentSatisfaction] = 3 then "3 High" else if [EnvironmentSatisfaction] = 4 then "4 Very High" else null, type text),
+				    #"Added Work Life Balance Level" = Table.AddColumn(#"Added Environment Satisfaction Level", "Work Life Balance Level", each if [WorkLifeBalance] = 1 then "1 Bad" else if [WorkLifeBalance] = 2 then "2 Good" else if [WorkLifeBalance] = 3 then "3 Better" else if [WorkLifeBalance] = 4 then "4 Best" else null, type text),
+				    #"Added Tenure Band" = Table.AddColumn(#"Added Work Life Balance Level", "Tenure Band", each if [YearsAtCompany] <= 2 then "0-2 yrs" else if [YearsAtCompany] <= 5 then "3-5 yrs" else if [YearsAtCompany] <= 10 then "6-10 yrs" else "10+ yrs", type text),
+				    #"Added Tenure Band Order" = Table.AddColumn(#"Added Tenure Band", "Tenure Band Order", each if [YearsAtCompany] <= 2 then 1 else if [YearsAtCompany] <= 5 then 2 else if [YearsAtCompany] <= 10 then 3 else 4, Int64.Type),
+				    #"Added Attrition Flag" = Table.AddColumn(#"Added Tenure Band Order", "Attrition Flag", each if [Attrition] = "Yes" then 1 else 0, Int64.Type)
+				in
+				    #"Added Attrition Flag"
+
+	annotation PBI_ResultType = Table
+

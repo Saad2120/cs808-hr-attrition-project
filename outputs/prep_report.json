@@ -1,0 +1,255 @@
+{
+  "source_file": "WA_Fn-UseC_-HR-Employee-Attrition.csv",
+  "raw_sha256": "df7985d643392e2a09fd66a1833d9bb1fc4a6525ffd3934cb61926b4590201e2",
+  "grain": "one row = one employee (EmployeeNumber)",
+  "row_counts": {
+    "raw_rows": 1470,
+    "validated_rows": 1470,
+    "feature_rows": 1470,
+    "rows_dropped": 0
+  },
+  "attrition_rate": 0.1612,
+  "missing_after_prep": {
+    "TenureShareOfCareer": 11,
+    "YearsPerCompany": 197,
+    "PromotionGapShare": 44
+  },
+  "contract_checks": [
+    {
+      "check": "All contract columns present",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "No unexpected columns",
+      "passed": true,
+      "detail": "extra=[]"
+    },
+    {
+      "check": "Primary key EmployeeNumber is unique",
+      "passed": true,
+      "detail": "duplicates=0"
+    },
+    {
+      "check": "Primary key has no nulls",
+      "passed": true,
+      "detail": "nulls=0"
+    },
+    {
+      "check": "Age within [18, 65]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[18, 60]"
+    },
+    {
+      "check": "Attrition in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "BusinessTravel in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "DailyRate within [1, 2000]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[102, 1499]"
+    },
+    {
+      "check": "Department in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "DistanceFromHome within [1, 50]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 29]"
+    },
+    {
+      "check": "Education within [1, 5]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 5]"
+    },
+    {
+      "check": "EducationField in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "EmployeeCount within [1, 1]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 1]"
+    },
+    {
+      "check": "EmployeeNumber within [1, 100000]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 2068]"
+    },
+    {
+      "check": "EnvironmentSatisfaction within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 4]"
+    },
+    {
+      "check": "Gender in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "HourlyRate within [1, 200]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[30, 100]"
+    },
+    {
+      "check": "JobInvolvement within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 4]"
+    },
+    {
+      "check": "JobLevel within [1, 5]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 5]"
+    },
+    {
+      "check": "JobRole in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "JobSatisfaction within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 4]"
+    },
+    {
+      "check": "MaritalStatus in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "MonthlyIncome within [1, 100000]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1009, 19999]"
+    },
+    {
+      "check": "MonthlyRate within [1, 100000]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[2094, 26999]"
+    },
+    {
+      "check": "NumCompaniesWorked within [0, 20]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 9]"
+    },
+    {
+      "check": "Over18 in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "OverTime in allowed categories",
+      "passed": true,
+      "detail": "unexpected=[], nulls=0"
+    },
+    {
+      "check": "PercentSalaryHike within [0, 100]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[11, 25]"
+    },
+    {
+      "check": "PerformanceRating within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[3, 4]"
+    },
+    {
+      "check": "RelationshipSatisfaction within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 4]"
+    },
+    {
+      "check": "StandardHours within [80, 80]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[80, 80]"
+    },
+    {
+      "check": "StockOptionLevel within [0, 3]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 3]"
+    },
+    {
+      "check": "TotalWorkingYears within [0, 60]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 40]"
+    },
+    {
+      "check": "TrainingTimesLastYear within [0, 20]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 6]"
+    },
+    {
+      "check": "WorkLifeBalance within [1, 4]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[1, 4]"
+    },
+    {
+      "check": "YearsAtCompany within [0, 60]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 40]"
+    },
+    {
+      "check": "YearsInCurrentRole within [0, 60]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 18]"
+    },
+    {
+      "check": "YearsSinceLastPromotion within [0, 60]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 15]"
+    },
+    {
+      "check": "YearsWithCurrManager within [0, 60]",
+      "passed": true,
+      "detail": "out_of_range=0, nulls=0, observed=[0, 17]"
+    },
+    {
+      "check": "No sentinel zeros in MonthlyIncome",
+      "passed": true,
+      "detail": "zeros=0"
+    },
+    {
+      "check": "No sentinel zeros in Age",
+      "passed": true,
+      "detail": "zeros=0"
+    },
+    {
+      "check": "No sentinel zeros in JobLevel",
+      "passed": true,
+      "detail": "zeros=0"
+    },
+    {
+      "check": "No sentinel zeros in DistanceFromHome",
+      "passed": true,
+      "detail": "zeros=0"
+    },
+    {
+      "check": "YearsAtCompany <= TotalWorkingYears",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "YearsInCurrentRole <= YearsAtCompany",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "YearsWithCurrManager <= YearsAtCompany",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "YearsSinceLastPromotion <= YearsAtCompany",
+      "passed": true,
+      "detail": "violations=0"
+    }
+  ],
+  "contract_passed": true
+}
